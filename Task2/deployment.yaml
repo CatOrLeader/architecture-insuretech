@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: scaletestapp
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: scaletestapp
+  template:
+    metadata:
+      labels:
+        app: scaletestapp
+    spec:
+      containers:
+        - name: scaletestapp
+          # Сборка исходного приложения для amd64 и arm64 из форка репозитория курса.
+          image: ghcr.io/egorbos-practicum/scaletestapp@sha256:f752477abe080dc290aa5bd8aa56fad71d2b0109337aa9da7b5d826d09b062d4
+          ports:
+            - name: http
+              containerPort: 8080
+          resources:
+            requests:
+              memory: 12Mi
+            limits:
+              memory: 30Mi

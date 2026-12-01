@@ -1,0 +1,25 @@
+Minikube: insuretech-task2
+NAME           REFERENCE                 TARGETS           MINPODS   MAXPODS   REPLICAS   AGE
+scaletestapp   Deployment/scaletestapp   memory: 38%/80%   1         10        1          93s
+NAME           READY   UP-TO-DATE   AVAILABLE   AGE
+scaletestapp   1/1     1            1           93s
+NAME             READY   UP-TO-DATE   AVAILABLE   AGE
+metrics-server   1/1     1            1           96s
+UTC users requests failures rps memory_pct_request desired_replicas ready_replicas
+2026-12-01T07:08:56+00:00 0 0 0 0 38 1 1
+Locust: GET /, 500 users, spawn rate 25/s, wait 1–5 s
+2026-12-01T07:09:06+00:00 275 639 0 46.75 38 1 1
+2026-12-01T07:09:17+00:00 500 2089 0 129.2 38 1 1
+2026-12-01T07:09:27+00:00 500 3802 0 167.2 38 1 1
+2026-12-01T07:09:37+00:00 500 5468 0 168.6 38 1 1
+2026-12-01T07:09:47+00:00 500 7146 0 163.4 38 1 1
+2026-12-01T07:09:57+00:00 500 8814 0 167.7 140 2 2
+2026-12-01T07:10:07+00:00 500 10476 0 165.4 140 2 2
+UTC                    OBJECT         REASON              MESSAGE
+2026-12-01T07:09:54Z   scaletestapp   SuccessfulRescale   New size: 2; reason: memory resource utilization (percentage of request) above target
+
+NAME           READY   UP-TO-DATE   AVAILABLE   AGE
+scaletestapp   2/2     2            2           2m44s
+NAME                            READY   STATUS    RESTARTS   AGE
+scaletestapp-6b6fd76d8d-nnt6z   1/1     Running   0          2m43s
+scaletestapp-6b6fd76d8d-qq4h4   1/1     Running   0          13s
